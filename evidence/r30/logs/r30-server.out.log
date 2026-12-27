@@ -252,3 +252,6 @@
 2026-12-27 22:05:03.628 [32mhttp[39m [65e3adddeb3d4c48]: 请求完成 {"service":"safety-dashboard-server","version":"4.1","env":"development","method":"POST","url":"/api/mobile/v1/hazard/4451/review","ip":"::ffff:127.0.0.1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36","statusCode":200,"responseTimeMs":11,"contentLength":"-"}
 2026-12-27 22:05:03.638 [32mhttp[39m [037e0af0eb1c4ad1]: 请求完成 {"service":"safety-dashboard-server","version":"4.1","env":"development","method":"GET","url":"/api/mobile/v1/attachments/11/content","ip":"::ffff:127.0.0.1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36","statusCode":200,"responseTimeMs":6,"contentLength":"68"}
 2026-12-27 22:05:03.642 [33mwarn[39m [1a25520003034c9d]: 请求异常 {"service":"safety-dashboard-server","version":"4.1","env":"development","method":"GET","url":"/api/mobile/v1/attachments/11/content","ip":"::ffff:127.0.0.1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36","statusCode":401,"responseTimeMs":0,"contentLength":"62"}
+[warning-center] Cron: 触发每小时升级检查任务
+[warning-center] 开始定时升级检查...
+[warning-center] 定时升级检查完成，共升级 0 条预警

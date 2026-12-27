@@ -127,10 +127,12 @@
 
 ## 6. 独立公开交付仓库与回读验证
 
-- 仓库：`https://github.com/ljt8825-hash/HSE-R30-production-delivery-public`（public，默认分支 `main`）。
-- 内容：以 R30 代码 HEAD `f06df07c9b6e2762665f9cf76350ea3ffea42c64` 为基线的应用源码完整快照（`server/`、`安全看板vben/`、`grid-mobile-cloudflare/`、`miniprogram/`、`scripts/`、`sql/`、`deploy/`、`tools/`、`performance/` 及根配置/启动脚本）；`ci-workflows-reference/.github/` 为 `.github` 内容参考副本（避免缺少 `workflow` scope 无法推送原生 `.github/workflows` 路径）；`reports/`、`release/`、`patches/`、`evidence/r30/`（及必要 R29 基线复核/凭据审计证据）。
-- 源码一致性校验：逐文件计算候选源码 Blob SHA（Git blob 算法）、文件大小、SHA256，与公开仓库远端文件回读结果对比；结果记录于公开仓库 `release/HSE-R30-REMOTE-VERIFICATION.json` 与 `closeout/r30-public-remote-verification.json`（本地原始回读记录 `evidence/r30/release/`）。
-- `release/HSE-R30-MANIFEST.json`、`release/HSE-R30-SHA256SUMS.txt`、`README.md` 说明坐标、状态、边界与不公开备份 dump 的原因；补丁 `patches/R30-CODE-vs-R29.diff` 相对 R29 基线生成（仅审查用途，历史字面量已脱敏，不保证直接 `git apply`）。
+- 仓库：`https://github.com/ljt8825-hash/HSE-R30-production-delivery-public`（public，默认分支 `main`）；最终远端 HEAD/Tree 以该仓库 `git ls-remote`、远端回读回执 `evidence/r30/release/r30-public-remote-verification-final.json` 与 `release/HSE-R30-REMOTE-VERIFICATION.json` 为准。
+- 内容：以 R30 代码 HEAD `f06df07c9b6e2762665f9cf76350ea3ffea42c64` 为基线的应用源码完整快照（`server/`、`安全看板vben/`、`grid-mobile-cloudflare/`、`miniprogram/`、`scripts/`、`sql/`、`deploy/`、`tools/`、`performance/`、`security/` 及根配置/启动脚本）；`ci-workflows-reference/.github/` 为 `.github` 内容参考副本（避免缺少 `workflow` scope 无法推送原生 `.github/workflows` 路径）；`reports/`、`release/`、`patches/`、`evidence/r30/`（及引用 R29 基线复核/凭据审计证据）。
+- 源码一致性校验：使用远端克隆逐文件比对候选源码 Blob SHA（Git blob SHA-1）、文件大小、SHA256，并逐文件比对公开快照全部交付文件与 SHA256SUMS。最终结果（`evidence/r30/release/r30-public-remote-verification-final.json`）：候选应用源码 **5840/5840 全部匹配**（sourceMismatches=0）；公开快照文件 **5925/5925 与远端一致**（allPublicFilesMatchedRemote=true，extraRemote=0）；SHA256SUMS **5925/5925 行校验通过**（sha256SumsBad=0）。结果同时记录于公开仓库 `release/HSE-R30-REMOTE-VERIFICATION.json`。
+- 公开仓库自身执行同等范围凭据扫描：`evidence/r30/release/r30-public-final-scan.json`，0 findings，exit 0。
+- `release/HSE-R30-MANIFEST.json`、`release/HSE-R30-SHA256SUMS.txt`、`README.md` 说明坐标、状态、边界与不公开备份 dump 的原因；补丁 `patches/R30-CODE-vs-R29.diff` 相对 R29 基线生成（仅审查用途，不保证直接 `git apply`）。
+- 公开快照提交过程中发现 Windows 换行自动转换导致 1 个候选源文件与 38 个证据/清单文件字节变化，已在公开仓库追加修正提交（`core.autocrlf=false`）并重新远端回读验证全部通过；未重写私有仓库历史、未强推。
 
 ## 7. 仍未完成的技术依赖与未关闭项
 
