@@ -1,6 +1,6 @@
 {
   "schema": "HSE-R30-PUBLIC-DELIVERY-MANIFEST-V1",
-  "generatedAt": "2026-12-27T22:37:11.0354360+08:00",
+  "generatedAt": "2026-12-27T22:57:43.6541308+08:00",
   "status": "PASS_WITH_GAPS",
   "productionGate": "NOT_READY",
   "codeCandidate": {
@@ -12,8 +12,8 @@
   },
   "docsBranch": "docs/hse-r30-closure",
   "publicRepoUrl": "https://github.com/ljt8825-hash/HSE-R30-production-delivery-public",
-  "snapshotFileCount": 5919,
-  "snapshotBytes": 78470260.0,
+  "snapshotFileCount": 5925,
+  "snapshotBytes": 78484683.0,
   "sourceRoots": [
     "server",
     "安全看板vben",
@@ -47,7 +47,7 @@
   "security": {
     "currentTreeFindings": 0,
     "publicSnapshotFindings": 0,
-    "publicSnapshotScan": "evidence/r30/release/r30-public-secret-scan.json",
+    "publicSnapshotScan": "evidence/r30/release/r30-public-final-scan.json",
     "productionCredentialRotation": "NOT_EXECUTED_EXTERNAL_DEPENDENCY"
   },
   "remoteVerification": "release/HSE-R30-REMOTE-VERIFICATION.json"
